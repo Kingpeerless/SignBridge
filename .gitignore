@@ -1,0 +1,6 @@
+.env*
+*.log
+*.mp4
+*.webm
+node_modules/
+*.zip

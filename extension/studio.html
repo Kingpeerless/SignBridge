@@ -1,0 +1,47 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>SignBridge</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f6ee;color:#103832;font:14px/1.4 system-ui;margin:0 auto;max-width:480px;padding:15px}header,nav,section{display:flex;gap:8px;align-items:center}header{margin-bottom:11px}strong{font-size:20px;letter-spacing:-1px;flex:1}svg{vertical-align:middle}button,input,textarea{font:inherit;border:1px solid #cdd7cf;border-radius:10px;padding:9px;color:inherit;background:white}button{font-weight:650;cursor:pointer;transition:background .15s}button:hover{background:#dce9d9}button:disabled{opacity:.5;cursor:default}button:focus-visible,textarea:focus,input:focus{outline:3px solid #e97931}header button{padding:5px 10px;font-size:18px}section{justify-content:space-between;font-size:12px}input[type=password]{width:152px;padding:6px}figure{margin:10px 0 8px;position:relative;background:radial-gradient(ellipse,#22584c,#082723);border-radius:15px;color:white;text-align:center;display:grid;place-items:center;height:clamp(128px,25vh,206px)}video{position:absolute;width:100%;height:100%;border-radius:15px}#hint{font:22px Georgia}small{display:block;margin-top:6px;font:12px system-ui;color:#deeadf}nav button{flex:1}#record,#insert{background:#103832;color:white}#translate{background:#c5f680;width:100%;border-color:#b1dc71}label{display:block;margin:8px 0;font-size:12px}#status{font-size:13px;margin:10px 0}textarea{display:block;width:100%;font-size:16px;resize:vertical;min-height:72px}#destination{font-size:12px;font-weight:600;margin:8px 0}#info{font:11px monospace}body.live #record{background:#a63223}body.live #info{color:#aa2818} @media(prefers-reduced-motion:reduce){button{transition:none}}
+body{background:#f3f5ed;padding:13px 16px}header{border-bottom:1px solid #d5ddce;padding-bottom:8px;margin-bottom:8px}#mode{font:600 11px monospace;padding:5px 7px;background:#e1e7db;border-radius:8px}#mode[data-state=on]{background:#ccf989}figure{height:clamp(110px,21vh,174px);background:repeating-radial-gradient(ellipse at 50% 130%,transparent 0 7px,#9dddae14 8px 9px),linear-gradient(130deg,#072722,#126453)}#hint{font:24px Georgia}#realtime{background:#daf792}#status{min-height:18px;margin:6px 0}#destination{color:#13534a}nav button{padding:9px 4px}#draft{min-height:62px}#info{font-weight:700}
+
+header{gap:6px}header strong{font-size:18px;white-space:nowrap}header button{width:32px;height:32px;padding:0}#mode{font-size:11px;white-space:nowrap}
+figure:before,figure:after{content:"";position:absolute;width:19px;height:19px;border:2px solid #c5fb81;pointer-events:none}
+figure:before{left:13px;top:13px;border-right:0;border-bottom:0;border-radius:5px 0 0}
+figure:after{right:13px;bottom:13px;border-left:0;border-top:0;border-radius:0 0 5px}
+figure:has(video:not([hidden])):before,figure:has(video:not([hidden])):after{display:none}
+#status{border-left:3px solid #13765e;padding-left:9px;line-height:1.4}
+#draft{background:#fffefa;font:16px/1.38 system-ui;padding:9px 12px}
+#destination{margin:7px 0;font-size:13px}
+button:disabled{opacity:1;color:#56655f!important;background:#e4e9df!important;border-color:#d5ddce!important}
+input[type=checkbox]{accent-color:#145843;vertical-align:middle;width:16px;height:16px;margin:0 5px 0 0}
+#insert:enabled:hover,#record:enabled:hover{background:#235e50}
+#approve::backdrop{background:#102c25aa}#approve button[value=yes]{background:#123c33;color:white}
+@media(max-height:610px){figure{height:106px;margin:7px 0}#draft{height:70px}label{margin:6px 0}header{padding-bottom:4px;margin-bottom:5px}}
+@media(max-width:330px){header{flex-wrap:wrap}#mode{order:4}}
+
+body{display:flex;flex-direction:column;min-height:100dvh;padding:12px 14px}
+body>header,body>section,body>figure,body>nav,body>label,body>button,body>footer{flex:none}
+#draft{flex:1 0 100px;height:auto;min-height:100px;resize:none;line-height:1.46;scrollbar-color:#679486 transparent}
+#draft:focus{outline:2px solid #17816c;outline-offset:1px}
+#review{display:flex;align-items:center;justify-content:space-between;margin:0 0 5px}
+#review label{font:700 11px monospace;letter-spacing:1.3px;margin:0}
+#expand{font-size:12px;padding:4px 8px;border-radius:7px;color:#0b5448}
+footer{position:sticky;bottom:0;background:#f3f5ed;padding:2px 0 6px;box-shadow:0 10px 0 #f3f5ed}
+#destination{margin:4px 0 6px}
+#status{margin:7px 0}
+#insert{flex:1.65}
+body.review>section,body.review>figure,body.review>nav,body.review>label,body.review>#translate{display:none}
+body.review #draft{font-size:18px;line-height:1.55;padding:15px}
+@media(max-height:625px){figure{height:104px;margin:6px 0}body{padding:9px 13px}#status{margin:5px 0}#draft{flex-basis:84px;min-height:84px}nav button,#translate{padding-block:7px}}
+</style>
+<header><strong><svg width="28" height="27" viewBox="0 0 28 27"><path d="M3 20V12a6 6 0 0 1 12 0v3a5 5 0 0 0 10 0V5" fill="none" stroke="#15735e" stroke-width="5"/><circle cx="3" cy="24" r="3" fill="#ef7129"/></svg> SignBridge</strong><span id=mode role=status>Unpaired</span><button id=move title="Switch sides" aria-label="Switch sides">⇆</button><button id=close aria-label="Close panel">×</button></header>
+<section><span id=info>ASL → ENGLISH</span><input aria-label="Terminal pairing code" id=pair type=password placeholder="Pairing code" autocomplete=off></section>
+<figure><span id=hint>Sign at your pace.<small>Keep your face and hands in view</small></span><video id=preview muted playsinline hidden></video></figure>
+<nav><button id=record>● Record</button><button id=upload>Upload</button><button id=realtime>Live β</button><input hidden type=file id=file accept="video/mp4,video/webm"></nav>
+<label><input type=checkbox id=consent> Allow Sign-Speak to receive video in live mode.</label>
+<button id=translate disabled>Translate clip →</button>
+<p role=status id=status>Record up to 30s, upload a clip, or type below.</p>
+<div id=review><label for=draft>ENGLISH DRAFT</label><button id=expand aria-expanded=false aria-controls=draft>Expand draft</button></div>
+<textarea id=draft aria-describedby="status destination" aria-label="English draft" rows=3 placeholder="Review your draft or type an address…"></textarea>
+<footer><div id=destination aria-live=polite>Click a text field on the page.</div>
+<nav><button id=copy disabled>Copy</button><button id=insert disabled>Insert ↗</button></nav></footer>
+<dialog id=approve style="border:none;border-radius:18px;max-width:82%;color:inherit;overflow-wrap:anywhere"><form method=dialog><b>Review recipient</b><p id=address></p><button value=no>Cancel</button> <button value=yes>Insert address</button></form></dialog><script src="studio.js"></script></html>

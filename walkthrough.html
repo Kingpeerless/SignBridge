@@ -1,0 +1,40 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>SignBridge • Try the editor</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1220px;background:#f6f5ed;color:#0a3931;font:16px/1.5 system-ui;padding:0 5% 40px}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:23px 0;border-bottom:1px solid #ccd3c9;font-size:24px;letter-spacing:-1px}small{font:600 12px monospace;letter-spacing:1px}h1{font:normal clamp(44px,6vw,84px)/1.06 Georgia;letter-spacing:-.05em;margin:42px 0 14px}i{color:#157763}p{max-width:700px;margin:0 0 26px}main{display:grid;grid-template-columns:1fr 1.16fr;gap:20px}article{border-radius:25px;background:white;padding:clamp(18px,3vw,36px);box-shadow:0 10px 35px #153f3410}article:first-child{background:repeating-radial-gradient(ellipse at -30% 0%,transparent 0 9px,#a3e9be0a 10px 11px),#083b33;color:white}textarea,input,button{font:inherit;border-radius:12px;border:1px solid #cedcd5;padding:11px}button{cursor:pointer;background:transparent;color:inherit;font-size:14px;font-weight:650}button:hover{opacity:.84}textarea,input{width:100%;color:#123a32}textarea{resize:vertical}label{display:block;font-size:14px;margin:18px 0 6px}#draft{background:#fff;color:#083b33;font-size:19px}nav button{border-color:#548479;flex:1}nav{margin:18px 0;flex-wrap:wrap}button[aria-pressed=true],#insert{background:#c5fb81;color:#103832;border-color:transparent}#insert{width:100%;padding:14px;font-size:16px}output{display:block;min-height:44px;font-size:14px;margin:10px 0}footer{font-size:13px;margin-top:22px}dialog{border:0;border-radius:22px;color:inherit;padding:28px;max-width:94%;overflow-wrap:anywhere}dialog::backdrop{background:#10282199}:focus-visible{outline:3px solid #f48c44}svg{vertical-align:middle} @media(max-width:760px){main{grid-template-columns:1fr}header small{font-size:10px}footer{display:block}}
+</style>
+<header><b><svg width="32" height="28" viewBox="0 0 28 27"><path d="M3 20V12a6 6 0 0 1 12 0v3a5 5 0 0 0 10 0V5" fill="none" stroke="#15735e" stroke-width="5"/><circle cx="3" cy="24" r="3" fill="#ef7129"/></svg> SignBridge</b><small>INTERACTIVE DEMO</small></header>
+<h1>From signed thoughts<br>to <i>your own words.</i></h1>
+<p>SignBridge turns American Sign Language into editable English in Chrome. Try the review and insertion steps here with sample text. This walkthrough uses no camera or live translation.</p>
+<main><article><small>01 &nbsp; / &nbsp; REVIEW THE DRAFT</small>
+<nav><button data-key=to>To</button><button data-key=subject>Subject</button><button data-key=body>Message</button></nav>
+<label for=draft>Sample text · edit freely</label><textarea id=draft rows=4></textarea><output id=status role=status></output><button id=insert>Insert →</button></article>
+<article><header style="padding:0 0 14px;font-size:19px"><b>New message</b><small>PREVIEW ONLY</small></header>
+<label for=to>To</label><input id=to autocomplete=off placeholder="Recipient address">
+<label for=subject>Subject</label><input id=subject autocomplete=off placeholder="Subject line">
+<label for=body>Message</label><textarea id=body rows=4 placeholder="Your edited text will appear here."></textarea></article></main>
+<footer>Nothing is sent or saved by this demo. Use example addresses only.<button id=reset>Start over ↺</button></footer>
+<dialog id=review><form method=dialog><h2>Review recipient</h2><p id=address></p><button value=no>Cancel</button> <button value=yes>Insert address</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id),samples={to:'alex@example.com',subject:'Meeting notes',body:'Hi Alex, could you send the meeting notes by email? Thank you!'},buttons=[...document.querySelectorAll('nav button')]
+let key,drafts
+function select(k){
+ if(key)drafts[key]=$('draft').value
+ key=k
+ for(const b of buttons)b.setAttribute('aria-pressed',b.dataset.key===key)
+ $('draft').value=drafts[key]
+ $('status').textContent=k==='to'?'Review one address before inserting.':'Check the wording before inserting.'
+ $('insert').textContent=k==='to'?'Review address →':'Insert into '+(k==='body'?'message':'subject')+' →'
+}
+function reset(){key=null;drafts={...samples};for(const k of Object.keys(samples))$(k).value='';select('body')}
+for(const b of buttons)b.onclick=()=>select(b.dataset.key)
+function put(v){$(key).value=v;$('status').textContent='Inserted in the preview. You can still edit it.'}
+$('insert').onclick=()=>{
+ const v=$('draft').value.trim()
+ if(!v)return $('status').textContent='Type a draft first.'
+ if(key!=='to')return put(v)
+ if(!/^[\w.%+-]+@[\w.-]+\.[a-z]{2,}$/i.test(v))return $('status').textContent='Use one address like alex@example.com.'
+ $('address').textContent=v;$('review').returnValue='';$('review').showModal()
+}
+$('review').onclose=()=>{if($('review').returnValue==='yes')put($('address').textContent)}
+$('reset').onclick=reset;reset()
+</script></html>
