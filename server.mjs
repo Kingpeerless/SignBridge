@@ -1,3 +1,5 @@
+import {captions} from './captions.mjs'
+import {speak} from './voice.mjs'
 import http from 'node:http'
 import {randomUUID,randomBytes} from 'node:crypto'
 import {readFileSync} from 'node:fs'
@@ -37,7 +39,9 @@ http.createServer(async(req,res)=>{
  if(req.headers.host!==host)return send(403,{})
  if(req.method==='GET'&&req.url==='/'){
  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(readFileSync(new URL('./practice.html',import.meta.url)))}
- if(req.method!=='POST'||!['/translate','/session','/status'].includes(req.url)||req.headers['x-pair']!==code)return send(403,{error:'Check the pairing code in your terminal.'})
+ if(req.method!=='POST'||!['/translate','/session','/status','/speak','/captions'].includes(req.url)||req.headers['x-pair']!==code)return send(403,{error:'Check the pairing code in your terminal.'})
+ if(req.url==='/captions')return captions(res,send)
+ if(req.url==='/speak')return speak(req,res,send)
  if(req.url==='/status')return send(200,{demo})
  if(req.url==='/session'){
   if(demo)return send(409,{error:'Restart with bash start.sh for live signing.'})

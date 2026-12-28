@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "SignBridge",
-  "version": "0.4.3",
-  "description": "Review an ASL translation and insert it into a selected text field.",
+  "version": "1.0.0",
+  "description": "Review an ASL translation and insert or speak the edited draft.",
   "permissions": [
     "activeTab",
     "scripting",

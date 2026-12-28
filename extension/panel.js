@@ -7,7 +7,7 @@
  frame.title='SignBridge • ASL studio'
  frame.allow='camera; clipboard-write'
  frame.style.cssText='display:block;border:none;width:100%;height:100%;border-radius:20px;background:#f7f6ee'
- host.style.cssText='all:initial!important;position:fixed!important;top:10px!important;right:10px!important;z-index:2147483647!important;width:min(376px,calc(100vw - 20px))!important;height:min(670px,calc(100vh - 20px))!important;border-radius:20px!important;box-shadow:0 12px 60px #051e2440,0 0 0 1px #12352a28!important'
+ host.style.cssText='all:initial!important;position:fixed!important;top:10px!important;right:10px!important;z-index:2147483647!important;width:min(412px,calc(100vw - 20px))!important;height:min(840px,calc(100vh - 20px))!important;border-radius:20px!important;box-shadow:0 12px 60px #051e2440,0 0 0 1px #12352a28!important'
  let target,port,left=false
  function kind(e){
   if(!e?.isConnected||e.disabled||e.readOnly)return ''
@@ -138,12 +138,26 @@
   remember()
   return ''
  }
+ const meet=location.hostname==='meet.google.com'
+ let timer,previous=''
+ function stopMirror(){clearInterval(timer);previous=''}
+ function refresh(){
+  if(!host.isConnected)return stopMirror()
+  const box=[...document.querySelectorAll('[role="region"][aria-label*="caption" i],[aria-label="Captions"],[aria-label="Subtitles"]')].find(n=>!n.closest('button,[role=button]')&&n.getClientRects().length&&n.innerText?.trim())
+  const caption=box?.innerText.trim().slice(-1600)||''
+  if(caption!==previous){send({caption});previous=caption}
+ }
  const src=chrome.runtime.getURL("studio.html")+"#"+globalThis.sbOpen
  frame.onload=()=>{
   const channel=new MessageChannel()
   port=channel.port1
   port.onmessage=({data})=>{
    if(data.action!=='insert')cancel()
+   if(data.action==='mirror'){
+    stopMirror()
+    send({meet,caption:''})
+    if(meet&&data.text){refresh();timer=setInterval(refresh,350)}
+   }
    if(data.action==='close')host.remove()
    if(data.action==='move'){
     left=!left
@@ -161,7 +175,7 @@
  root.append(frame)
  document.documentElement.append(host)
  const observer=new MutationObserver(()=>{
-  if(!host.isConnected){cancel();controller.abort();port?.close();observer.disconnect()}
+  if(!host.isConnected){stopMirror();cancel();controller.abort();port?.close();observer.disconnect()}
  })
  observer.observe(document.documentElement,{childList:true})
 })()

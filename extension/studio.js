@@ -10,6 +10,7 @@ const connect=event=>{
  if(port||standalone||event.source!==window.parent||!location.hash||event.data!==location.hash.slice(1)||!event.ports[0])return
  port=event.ports[0]
  port.onmessage=({data})=>{
+ if('caption' in data)window.bridgeCaption?.(data)
  if('label' in data){
  field=data.label
  $('insert').textContent=field.startsWith('Recipient ')?'Review address':'Insert ↗'
@@ -22,6 +23,7 @@ const connect=event=>{
  }
  }
 }
+window.toggleMirror=enabled=>send('mirror',enabled)
 if(handshake)connect(handshake)
 window.addEventListener('message',connect)
 $('move').onclick=()=>send('move')

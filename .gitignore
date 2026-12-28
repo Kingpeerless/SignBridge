@@ -4,3 +4,7 @@
 *.webm
 node_modules/
 *.zip
+.voice/
+.kokoro/
+.captions/
+open-signbridge

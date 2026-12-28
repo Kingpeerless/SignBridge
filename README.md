@@ -1,8 +1,23 @@
-# SignBridge
+# SignBridge Voice · 1.0.0
 
 Turn a signed ASL clip into an editable English draft in the Chrome tab where you’re writing.
 
 For people who prefer signing in ASL, writing an email, post or search query in English can mean translating their thoughts before they even start typing. SignBridge lets them sign first, check the translation and choose where to insert it. The user decides when to send, post or search.
+
+## Linux Mint quick start · 1.0
+
+Extract into a permanent folder. With Node.js 22 or newer installed, run these once from that folder.
+
+```bash
+sudo apt install python3-venv curl unzip ffmpeg pulseaudio-utils
+bash install.sh
+```
+
+This installs the Kokoro and Vosk models locally and adds SignBridge to the application menu. Older models in other directories are not automatically reused. Keep this folder in place. Stop older servers and mic.sh first. Disable older extensions and load the new extension folder once in Chrome developer mode. Refresh the page.
+
+Open SignBridge from the Mint menu. The launcher attempts to create a temporary meeting microphone automatically. It asks for a hidden Sign-Speak key each time. Press Enter for practice. Keep the terminal open. Use Alt+Shift+S, enter the pairing code in Write, then choose Conversation. Select the microphone in the call and choose Meeting mic under Voice settings. The output shown above Speak is the current destination. Stop with Ctrl+C after your call. If the menu shortcut is unavailable use bash launch.sh instead. The manual start.sh and mic.sh commands below are alternatives.
+
+Session history is optional and off initially. With permission, enable it to keep the last 100 completed local captions, manually held Meet captions and successfully played replies in the current panel. Speaker playback can appear twice through system audio. Unchecking pauses collection. Clear removes the panel history, while Stop captions clears the live view. Closing the extension panel discards both. Exported text files remain on disk until you delete them. Only export with consent.
 
 ## What we tested
 
@@ -49,3 +64,35 @@ Designed for ASL into English. Review names, numbers and intended meaning. Recog
 - server.mjs handles pairing, file translation and short-lived live credentials. No external npm dependencies.
 
 Stop the server and run `node test.mjs`. Tests exercise the local practice server with simulated browser controls and WebRTC responses. They do not establish translation accuracy, Chrome permission behavior or compatibility with every website.
+
+## Speak a reviewed answer on Linux Mint
+
+Install FFmpeg with Flite and PulseAudio utilities if missing using `sudo apt install ffmpeg pulseaudio-utils`. Check `ffmpeg -filters 2>/dev/null | grep flite`. PipeWire users need PulseAudio compatibility. Stop older servers and disable older extensions. Load this extension and reload your tab.
+
+1. Start with `bash start.sh --demo` and pair as above. Type an answer or choose a quick phrase with an empty draft. Practice translations are fixed examples. For actual ASL restart with `bash start.sh`, pair again, sign, translate and check the result.
+2. Open Voice beneath the draft. Use headphones, select Speakers and click Speak. Listen for names and numbers. Choose a different voice or speed as needed. Stop or Escape inside the panel interrupts playback. Each click reads a snapshot of the whole reviewed draft, up to 600 characters. Edits during playback only affect the next click.
+3. For a private test call, run `bash mic.sh` in another terminal before joining. Keep headphones selected as system output. Choose SignBridge_Mic as the meeting microphone, unmute, then choose Meeting mic in SignBridge. Select Speak. Check with a second device. Turn off meeting noise suppression if speech is clipped. Meeting mode replaces the physical mic and does not intentionally play through your headphones. Other apps listening to this virtual device can hear it.
+4. After the call, switch the meeting back to your normal microphone and press Enter in the mic terminal to remove the temporary audio devices. If the script fails, use Speakers for local practice only.
+
+Voice synthesis runs locally via FFmpeg Flite. The paired server briefly writes draft text into a private /dev/shm folder and removes it after synthesis. Sign translation in live server mode still uses Sign-Speak. No automatic speech or incoming captions. A meeting can retain or record transmitted audio. Verify routing before interviews.
+
+With the server stopped run `node test-voice.mjs` for real synthesis tests with simulated playback devices.
+
+## Amy neural speech on Linux Mint
+Before first use, run `sudo apt install python3-venv curl ffmpeg pulseaudio-utils`, then `bash setup-voice.sh` in this folder. The script installs Piper in a private Python environment and downloads the Amy medium English model and config from https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/amy/medium. Check the model card for usage terms. Keep .voice in this folder. Run bash start.sh as usual. Select Amy from the voice list. For a faster fallback select SLT, AWB or Kal. Each Amy playback loads the model, so expect a short pause. Both text and intermediate audio use a temporary private /dev/shm folder. No speech API key is needed.
+
+## Kokoro · default voices in 0.6.0
+
+On Linux Mint, install dependencies with `sudo apt install python3-venv curl ffmpeg pulseaudio-utils` and run `bash setup-kokoro.sh` in the extracted folder. Allow space for Python packages plus a 311 MiB model. This uses Kokoro ONNX 1.0.0 with the Kokoro v1.0 model and voice files from onnx-community/Kokoro-82M-v1.0-ONNX. Downloads are checked against the tested file hashes. Keep .kokoro in this folder. No need to install Amy unless you want it.
+
+Restart with `bash start.sh --demo`, pair, type a short sentence, and select Speak. Michael is the default. Speed 1 uses the preview pacing for each voice. Choose 0.85 or 1.15 to adjust. Kokoro stays loaded for five minutes after a reply. Allow time for the first reply. Use short answers and check names and numbers. Run `bash start.sh` for actual signing. For calls follow the mic.sh instructions above.
+
+## Conversation view (experimental)
+Use the extension from the Google Meet tab, enable Meet captions (CC) with the English interface and choose Conversation → Show captions here. The panel looks for a visible caption region in Meet. All visible speakers can appear, including your own words. Hold freezes the displayed text while Resume jumps to current captions. Aa changes text size. Stop captions clears this view. Unless session history is enabled, SignBridge keeps only the current display and latest update in panel memory. It does not capture incoming audio, save captions, send them to a server or generate interview answers. Follow the meeting's consent rules. Meet interface changes, language settings or missing caption labels may prevent mirroring. Use Meet's own caption tray if the panel stays blank.
+
+Choose Sign a reply for video controls, review your English draft and select Meeting mic in Voice settings before pressing Speak. Use the matching 1.0.0 backend. Reload Meet before joining.
+
+## Independent English captions · Linux Mint 0.7
+Extract this release into its own folder. To reuse Kokoro in the new folder, copy the previous hidden .kokoro directory into it or run bash setup-kokoro.sh. Install python3-venv, curl, unzip and pulseaudio-utils. Run bash setup-captions.sh once. It downloads the Vosk small US English 0.15 model from https://alphacephei.com/vosk/models (Apache 2.0). Stop older servers. Run bash start.sh --demo for real offline captions with simulated ASL or bash start.sh for live ASL. Load the updated extension and pair.
+
+From Conversation choose SignBridge · System audio and Start captions. Use the same output for the call and system default. For a desktop app keep the extension visible in a Chrome window alongside it. Use headphones. Restart captions after changing output. All sound on that output is included, even other tabs and notifications. Obtain consent before starting. The default microphone is not used. Use Meeting mic for generated replies to avoid transcribing speaker playback. Hold freezes the display, not listening. Stop captions clears the display and ends capture. This feature does not store recordings or transcripts on disk or upload incoming audio. It is separate from outgoing ASL processing. Accuracy varies by accent, audio quality and overlapping speech. No speaker identification. Google Meet CC remains an optional second source.
