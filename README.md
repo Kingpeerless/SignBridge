@@ -1,5 +1,7 @@
-# SignBridge Voice · 1.0.0
+# SignBridge Voice · 1.1.0
 
+ 
+The Conversation view displays a scrolling audio level meter from the latest nine seconds of system output. The meter and live transcription use the same local audio stream. Hold keeps the words still while the meter continues. Stop captions clears the live display.
 Turn a signed ASL clip into an editable English draft in the Chrome tab where you’re writing.
 
 For people who prefer signing in ASL, writing an email, post or search query in English can mean translating their thoughts before they even start typing. SignBridge lets them sign first, check the translation and choose where to insert it. The user decides when to send, post or search.

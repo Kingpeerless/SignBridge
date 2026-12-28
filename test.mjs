@@ -7,7 +7,7 @@ const code=(await once(proc.stdout,'data'))[0].toString().match(/code: (\w+)/)[1
 const url='http://127.0.0.1:8796/translate'
 assert.equal((await fetch(url,{method:'POST'})).status,403)
 const fields={}
-const el=id=>fields[id]??={value:'',play:async()=>{}}
+const el=id=>fields[id]??={value:'',classList:{remove(){}},play:async()=>{}}
 globalThis.document={getElementById:el}
 globalThis.window={addEventListener(){}}
 globalThis.HTMLTextAreaElement=class{type='textarea';maxLength=-1;isConnected=true;value='Hi ';selectionStart=3;selectionEnd=3;focus(){}setRangeText(t){this.value+=t}dispatchEvent(){}}

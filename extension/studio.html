@@ -33,28 +33,28 @@ body.review>section,body.review>figure,body.review>nav,body.review>label,body.re
 body.review #draft{font-size:18px;line-height:1.55;padding:15px}
 @media(max-height:625px){figure{height:104px;margin:6px 0}body{padding:9px 13px}#status{margin:5px 0}#draft{flex-basis:84px;min-height:84px}nav button,#translate{padding-block:7px}}
 #voiceBox{margin:6px 0;padding:8px 10px;border-radius:12px;background:#deeee5}summary{cursor:pointer;font-weight:bold}.choices select{min-width:0;font-size:12px}.choices{display:flex;gap:5px;margin:7px 0}select{font:inherit;color:inherit;border:1px solid #a4c5b9;background:white;padding:5px;border-radius:7px;max-width:100%}#route,#voiceBox button{flex:1}#phrase{width:100%;font-size:12px}#voiceNote{font-size:12px;margin:6px 0}#speak{background:#093d35;color:white}#halt:enabled{color:#972f10}
-</style><link rel="stylesheet" href="bridge.css">
+</style><link rel="stylesheet" href="bridge.css"><link rel="stylesheet" href="studio.css">
 <header><strong><svg width="28" height="27" viewBox="0 0 28 27"><path d="M3 20V12a6 6 0 0 1 12 0v3a5 5 0 0 0 10 0V5" fill="none" stroke="#15735e" stroke-width="5"/><circle cx="3" cy="24" r="3" fill="#ef7129"/></svg> SignBridge</strong><span id=mode role=status>Unpaired</span><button id=guide aria-label="Quick start">?</button><button id=move title="Switch sides" aria-label="Switch sides">⇆</button><button id=close aria-label="Close panel">×</button></header>
 <div id="tabs" role="group" aria-label="Workspace"><button id="write" aria-pressed="true">Write</button><button id="talk" aria-pressed="false">Conversation</button></div>
 <aside id="incoming" hidden>
-<select id="source" aria-label="Caption source"><option value="system">SignBridge · System audio</option><option value="meet">Google Meet · CC</option></select><div id="scope">Reads all sound on your default output locally. Get permission first.</div>
+<div class="sourceRow"><select id="source" aria-label="Caption source"><option value="system">System audio</option><option value="meet">Meet captions</option></select></div><div id="scope">Reads all sound on your default output locally. Get permission first.</div>
 <div class="line"><b id="capLabel">MEET CAPTIONS</b><button id="hold" disabled>Hold</button></div>
-<div id="words" tabindex="0" aria-live="off"></div>
+<canvas id="meter" width="720" height="68" aria-hidden="true"></canvas><div id="words" tabindex="0" aria-live="off"></div>
 <div class="line"><button id="mirror">Show captions here</button><button id="size" aria-label="Toggle large captions">Aa +</button></div>
 </aside>
-<details id="journal"><summary>Session history <span id="count">0</span></summary>
-<label><input id="keep" type="checkbox"> Keep the last 100 entries in this panel</label>
-<small>Get permission first. Includes completed audio captions, held Meet captions and played replies. Closing the panel clears history. Export saves a text file.</small>
-<div id="lines" tabindex="0"></div><nav><button id="saveLog">Export text</button><button id="clearLog">Clear</button></nav></details>
 <button id="cameraToggle" hidden aria-expanded="false">＋ Sign a reply</button>
 <section><span id=info>ASL → ENGLISH</span><input aria-label="Terminal pairing code" id=pair type=password placeholder="Pairing code" autocomplete=off></section>
 <figure><span id=hint>Sign your message.<small>Keep your face and hands in view</small></span><video id=preview muted playsinline hidden></video></figure>
 <nav><button id=record>● Record</button><button id=upload>Upload</button><button id=realtime>Live β</button><input hidden type=file id=file accept="video/mp4,video/webm"></nav>
 <label><input type=checkbox id=consent> Allow Sign-Speak to receive video in live mode.</label>
 <button id=translate disabled>Translate clip →</button>
-<p role=status id=status>Record up to 30s, upload a clip, or type below.</p>
-<div id=review><label for=draft>YOUR DRAFT</label><button id=expand aria-expanded=false aria-controls=draft>Expand draft</button></div>
-<textarea id=draft aria-describedby="status destination" aria-label="English draft" rows=3 placeholder="Review your draft or type an address…"></textarea>
+<p role=status id=status class=idle>Record up to 30s, upload a clip, or type below.</p>
+<div id=review><label for=draft>English draft</label><button id=expand aria-expanded=false aria-controls=draft>Expand draft</button></div>
+<textarea id=draft aria-describedby="status destination" aria-label="English draft" rows=3 placeholder="Write or review your message…"></textarea>
+<details id="journal"><summary>Session history <span id="count">0</span></summary>
+<label><input id="keep" type="checkbox"> Keep the last 100 entries in this panel</label>
+<small>Get permission first. Includes completed audio captions, held Meet captions and played replies. Closing the panel clears history. Export saves a text file.</small>
+<div id="lines" tabindex="0"></div><nav><button id="saveLog">Export text</button><button id="clearLog">Clear</button></nav></details>
 <details id=voiceBox>
 <summary>Voice settings</summary>
 <div class=choices>

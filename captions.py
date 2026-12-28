@@ -10,6 +10,8 @@ def listen(stream):
     last = ''
     print('{"ready":true}',flush=True)
     while chunk := stream.read(3200):
+        peak = max(map(abs,memoryview(chunk).cast("h")))
+        print(json.dumps(dict(level=min(1, (peak/24000)**0.65))),flush=True)
         if r.AcceptWaveform(chunk):
             print(json.dumps(dict(final=json.loads(r.Result())['text'])),flush=True)
             last = ''

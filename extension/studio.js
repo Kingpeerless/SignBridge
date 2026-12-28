@@ -28,7 +28,7 @@ if(handshake)connect(handshake)
 window.addEventListener('message',connect)
 $('move').onclick=()=>send('move')
 $('close').onclick=()=>{off();if(standalone)window.close();else send('close')}
-const say=t=>$('status').textContent=t
+const say=t=>{$('status').classList.remove('idle');$('status').textContent=t}
 let clip,url,rec,stream,timer,busy=false
 chrome.storage.session.get('pair').then(x=>{if(x.pair){$('pair').value=x.pair;check()}})
 if(standalone){
